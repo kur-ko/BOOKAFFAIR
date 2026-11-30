@@ -24,7 +24,8 @@
 }
 
 .leaflet-control-attribution {
-  display: none !important;
+  font-size: 9px !important;
+  opacity: 0.65;
 }
 
 :root {
@@ -37,6 +38,7 @@
   --muted: #7E7469;
   --accent: #D85A38;
   --accent-soft: #FAEBE5;
+  --rose: #E11D48;
   --maroon: #6B1124;
   --maroon-dark: #4F0A18;
   --maroon-soft: #F9E6E9;
@@ -55,6 +57,7 @@
   --muted: #9AA7BA;
   --accent: #E56E4D;
   --accent-soft: #301E1A;
+  --rose: #FB7185;
   --maroon: #A11B35;
   --maroon-dark: #781024;
   --maroon-soft: #30141C;
@@ -362,51 +365,6 @@ body {
   box-shadow: 0 6px 18px rgba(0,0,0,0.04);
 }
 
-/* MAPA ESTILO WAZE */
-.waze-map-wrapper {
-  position: relative;
-  width: 100%;
-  height: 470px;
-  background: #E8ECE9;
-  overflow: hidden;
-  user-select: none;
-}
-.dark .waze-map-wrapper {
-  background: #101622;
-}
-.waze-road-main { stroke: #FFFFFF; stroke-width: 12; stroke-linecap: round; }
-.dark .waze-road-main { stroke: #2B3548; stroke-width: 12; }
-.waze-road-sec { stroke: #F3F5F4; stroke-width: 6; stroke-linecap: round; }
-.dark .waze-road-sec { stroke: #1D2536; stroke-width: 6; }
-.waze-highway { stroke: #FFDE7A; stroke-width: 14; stroke-linecap: round; }
-.dark .waze-highway { stroke: #4F4322; stroke-width: 14; }
-
-/* PINES FLOTANTES WAZE */
-.waze-pin {
-  position: absolute;
-  transform: translate(-50%, -100%);
-  cursor: pointer;
-  transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  z-index: 20;
-}
-.waze-pin:hover {
-  transform: translate(-50%, -110%) scale(1.1);
-  z-index: 30;
-}
-.waze-pulse {
-  position: absolute;
-  inset: -6px;
-  border-radius: 9999px;
-  background: rgba(107, 17, 36, 0.3);
-  animation: wazePulse 2s infinite;
-  z-index: -1;
-}
-@keyframes wazePulse {
-  0% { transform: scale(0.9); opacity: 0.8; }
-  70% { transform: scale(1.6); opacity: 0; }
-  100% { transform: scale(1.6); opacity: 0; }
-}
-
 /* SWIPE CARDS R+J */
 .tinder-card {
   position: absolute;
@@ -603,7 +561,7 @@ body {
 <!-- =========================================================================
      💌 NOTA ADHESIVA DE SUSURRO LITERARIO (POST-IT AL MARGEN)
      ========================================================================= -->
-<div id="modal-whisper" class="hidden fixed inset-0 z-[99999] flex flex-col justify-end sm:justify-center items-center bg-black/60 backdrop-blur-sm" onclick="if(event.target===this)closeWhisperModal()">
+<div id="modal-whisper" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-[99999] flex flex-col justify-end sm:justify-center items-center bg-black/60 backdrop-blur-sm" onclick="if(event.target===this)closeWhisperModal()">
   <div id="whisper-card" class="w-full max-w-md max-h-[85dvh] overflow-y-auto rounded-t-3xl sm:rounded-2xl p-5 shadow-2xl space-y-4 border pb-8" style="background: var(--parchment, #FDF9F2); border-color: var(--gold, #D4A03D); color: #2C241E;">
     
     <!-- Cabecera de la nota adhesiva -->
@@ -652,7 +610,7 @@ body {
   </div>
 </div>
   <!-- COMPOSER UNIVERSAL -->
-  <div id="modal-composer" class="absolute inset-0 hidden z-50 flex items-end" style="background:rgba(0,0,0,0.65);" onclick="if(event.target===this)closeComposer()">
+  <div id="modal-composer" role="dialog" aria-modal="true" class="absolute inset-0 hidden z-50 flex items-end" style="background:rgba(0,0,0,0.65);" onclick="if(event.target===this)closeComposer()">
     <div class="w-full rounded-t-3xl p-5 space-y-4 pop max-h-[94%] overflow-y-auto hide-sb" style="background:var(--surface); border-top:1px solid var(--line);">
       <div class="flex items-center justify-between border-b pb-2" style="border-color:var(--line)">
         <div class="flex items-center gap-2">
@@ -708,14 +666,14 @@ body {
   </div>
 
   <!-- MODAL MATCH: COMPLICIDAD DE LECTURA -->
-  <div id="modal-match" class="absolute inset-0 hidden z-50 flex items-center justify-center p-5" style="background:rgba(10,12,18,0.85); backdrop-filter:blur(8px);">
+  <div id="modal-match" role="dialog" aria-modal="true" class="absolute inset-0 hidden z-50 flex items-center justify-center p-5" style="background:rgba(10,12,18,0.85); backdrop-filter:blur(8px);">
     <div class="w-full max-w-sm rounded-3xl p-6 text-center space-y-4 pop border shadow-2xl relative" style="background:var(--surface); border-color:var(--gold);">
       <div class="inline-block px-3 py-1 rounded-full text-xs font-black tracking-widest text-amber-950 dark:text-amber-200 uppercase shadow-md bg-gradient-to-r from-amber-300 to-amber-500">
         ✨ ¡Complicidad de Lectura Hallada! ✨
       </div>
       <div class="flex items-center justify-center gap-3 pt-2">
         <div class="w-20 h-20 rounded-full p-1 border-2 border-amber-500 shadow-lg relative">
-          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80" class="w-full h-full rounded-full object-cover"/>
+          <img id="match-my-photo" src="" alt="Tu avatar" class="w-full h-full rounded-full object-cover"/>
         </div>
         <div class="w-10 h-10 rounded-full flex items-center justify-center text-xl shadow-md text-white" style="background:linear-gradient(135deg,var(--maroon),var(--accent))">
           📖
@@ -840,7 +798,6 @@ async function rateBook(bookId, score) {
 }
 window.rateBook = rateBook;
 
-window.fetchUserRatingsFromDB = fetchUserRatingsFromDB;
 async function fetchBooksFromDB() {
   try {
     const { data, error } = await sbClient
@@ -1062,6 +1019,28 @@ async function fetchFeedFromDB() {
 
         S.likes[n.id] = Number(n.likes_count) || 0;
 
+        const isPhotoNote = n.note_type === 'photo' || Boolean(n.media_url);
+        if (isPhotoNote) {
+          return {
+            type: 'photo',
+            id: keyId,
+            authorId: n.author_id,
+            isDemo: Boolean(n.is_demo),
+            postId: n.id,
+            user: keyId,
+            author: authorName,
+            authorPhoto,
+            book: foundBook ? foundBook.id : (n.book_id || 1),
+            caption: n.book_quote || '',
+            noteReflection: n.user_comment || '',
+            img: n.media_url || '',
+            place: n.location_name || 'Comunidad lectora',
+            likes: Number(n.likes_count) || 0,
+            match: Number(n.match_percent) || 90,
+            time: n.is_demo ? 'Demostración' : 'Publicación real'
+          };
+        }
+
         return {
           type: 'quote',
           id: keyId,
@@ -1127,7 +1106,7 @@ async function fetchFeedFromDB() {
 // 🎟️ RESERVAR PLAZA EN EVENTO (SUPABASE)
 // ==========================================
 
-// Cargar automáticamente los datos al iniciar la página
+// Cargar automáticamente los datos en orden determinista al iniciar la página
 window.addEventListener('DOMContentLoaded', async () => {
     document.documentElement.classList.remove('dark');
     if (typeof S !== 'undefined') S.dark = false;
@@ -1137,12 +1116,24 @@ window.addEventListener('DOMContentLoaded', async () => {
     if (typeof initSmartScrollHeader === 'function') initSmartScrollHeader();
     if (typeof initHookStreak === 'function') initHookStreak();
     if (typeof updateHeader === 'function') updateHeader();
+    if (typeof go === 'function') go('inicio');
 
     await checkSession();
-    fetchBooksFromDB();
-    fetchEventsFromDB();
-    fetchFeedFromDB();
-    fetchReelsFromDB();
+    await fetchBooksFromDB();
+    await fetchEventsFromDB();
+    await Promise.all([fetchFeedFromDB(), fetchReelsFromDB()]);
+});
+
+document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (typeof closeBookModal === 'function') closeBookModal();
+    if (typeof closeWhisperModal === 'function') closeWhisperModal();
+    if (typeof closeComposer === 'function') closeComposer();
+    if (typeof closeHookRewardModal === 'function') closeHookRewardModal();
+    const matchModal = document.getElementById('modal-match');
+    if (matchModal && !matchModal.classList.contains('hidden') && typeof closeMatchModal === 'function') {
+        closeMatchModal();
+    }
 });
 /* ICONOGRAFÍA SVG */
 const I = {
@@ -1170,6 +1161,21 @@ const safeUrl = (u, fb = '') => {
   return /^https:\/\/[^\s"'<>]+$/i.test(s) ? s : fb;
 };
 window.safeUrl = safeUrl;
+const safeColor = (c, fb = '#6B1124') => {
+  const s = String(c || '').trim();
+  return /^#([0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$/i.test(s) ? s : fb;
+};
+window.safeColor = safeColor;
+const openBuyBookEl = (el) => openBuyBook(el?.dataset?.title || '', el?.dataset?.author || '');
+const reportUserEl = (el) => reportUserAction(el?.dataset?.uid || '', el?.dataset?.uname || 'Usuario');
+const blockUserEl = (el) => blockUserAction(el?.dataset?.uid || '', el?.dataset?.uname || 'Usuario');
+const comoLlegarEl = (el) => comoLlegar(Number(el?.dataset?.lat), Number(el?.dataset?.lng), el?.dataset?.name || 'Destino');
+const openWhisperEl = (el) => openWhisper(el?.dataset?.user || '', el?.dataset?.book ? Number(el.dataset.book) : null, el?.dataset?.quote || null);
+window.openBuyBookEl = openBuyBookEl;
+window.reportUserEl = reportUserEl;
+window.blockUserEl = blockUserEl;
+window.comoLlegarEl = comoLlegarEl;
+window.openWhisperEl = openWhisperEl;
 const now = () => new Date().toTimeString().slice(0,5);
 
 const USERS_DATA = {
@@ -1562,9 +1568,20 @@ function renderQuickReadCard() {
 
 function setReadingHourDirect(h) {
   S.user.readingHour = h;
-  localStorage.setItem('ba_reading_hour', h);
+  localStorage.setItem(getStreakStorageKey('reading_hour'), h);
   toast(`Ritual de lectura fijado a las ${h} ⏰`);
   if (S.tab === 'inicio') renderInicio();
+  if (window.sbClient && !S.isGuest && S.user && S.user.id) {
+    sbClient.from('user_streaks').upsert({
+      user_id: S.user.id,
+      streak: S.user.streak || 0,
+      salvavidas: S.user.salvavidas ?? 1,
+      reading_hour: h,
+      updated_at: new Date().toISOString()
+    }, { onConflict: 'user_id' }).then(({ error }) => {
+      if (error) console.error('Error guardando hora de lectura:', error.message);
+    });
+  }
 }
 window.setReadingHourDirect = setReadingHourDirect;
 
@@ -1615,28 +1632,22 @@ function renderDailyDuelCard() {
 async function fetchDailyDuelFromDB() {
   if (!window.sbClient) return;
   try {
-    const { data, error } = await sbClient
-      .from('daily_dilemma_votes')
-      .select('voter_key, choice');
+    const { data, error } = await sbClient.rpc('get_daily_dilemma_summary');
 
     if (error) {
-      console.error('Error cargando votos del dilema:', error.message);
+      console.error('Error cargando resumen del dilema:', error.message);
       return;
     }
 
-    const rows = data || [];
-    const papelVotes = rows.filter(r => r.choice === 'papel').length;
-    const digitalVotes = rows.filter(r => r.choice === 'digital').length;
-
-    S.votesDuel = {
-      papel: 814 + papelVotes,
-      digital: 320 + digitalVotes
-    };
-
-    const voterKey = (S.user && S.user.id) ? S.user.id : 'anon_session';
-    const myRow = rows.find(r => r.voter_key === voterKey);
-    if (myRow) {
-      S.myVoteDuel = myRow.choice;
+    const row = Array.isArray(data) ? data[0] : data;
+    if (row) {
+      S.votesDuel = {
+        papel: 814 + Number(row.papel_count || 0),
+        digital: 320 + Number(row.digital_count || 0)
+      };
+      if (row.my_choice) {
+        S.myVoteDuel = row.my_choice;
+      }
     }
 
     if (S.tab === 'inicio' && typeof renderInicio === 'function') {
@@ -1672,53 +1683,6 @@ async function voteDailyDuel(choice) {
 window.voteDailyDuel = voteDailyDuel;
 window.fetchDailyDuelFromDB = fetchDailyDuelFromDB;
 
-
-function renderDailyDuelCard() {
-  const total = S.votesDuel.papel + S.votesDuel.digital;
-  const pctPapel = Math.round((S.votesDuel.papel / total) * 100);
-  const pctDigital = 100 - pctPapel;
-  const voted = S.myVoteDuel;
-
-  return `
-    <div class="mx-4 mb-3 p-3.5 rounded-2xl card space-y-2.5 shadow-sm">
-      <div class="flex items-center justify-between">
-        <span class="text-[9px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full bg-rose-900/10 text-rose-800 dark:text-amber-400">
-          ⚡ Dilema Literario del Día
-        </span>
-        <span class="text-[10px] font-bold" style="color:var(--muted)">${total.toLocaleString()} votos hoy</span>
-      </div>
-      <p class="serif text-sm font-bold leading-snug">
-        Para una primera cita literaria: ¿regalarías un libro dedicado a lápiz en papel o compartirías tu biblioteca digital subrayada?
-      </p>
-      ${!voted ? `
-        <div class="grid grid-cols-2 gap-2 pt-0.5">
-          <button type="button" onclick="voteDailyDuel('papel')" class="btn-ghost text-xs py-2 font-bold hover:border-rose-800 cursor-pointer">
-            📖 Papel y lápiz
-          </button>
-          <button type="button" onclick="voteDailyDuel('digital')" class="btn-ghost text-xs py-2 font-bold hover:border-rose-800 cursor-pointer">
-            ⚡ Biblioteca digital
-          </button>
-        </div>
-      ` : `
-        <div class="space-y-1.5 pt-0.5">
-          <div class="flex justify-between text-[11px] font-bold">
-            <span style="color:var(--maroon)">📖 Papel y lápiz (${pctPapel}%) ${voted==='papel'?'✓':''}</span>
-            <span style="color:var(--muted)">⚡ Digital (${pctDigital}%) ${voted==='digital'?'✓':''}</span>
-          </div>
-          <div class="w-full h-2.5 rounded-full overflow-hidden flex" style="background:var(--line)">
-            <div style="width:${pctPapel}%; background:var(--maroon)" class="h-full transition-all duration-500"></div>
-          </div>
-          <p class="text-[10px] text-emerald-700 dark:text-emerald-400 font-semibold">
-            ✨ Coincides con Laura Martínez (96% afín) y Marcos Ruiz en este dilema.
-          </p>
-        </div>
-      `}
-    </div>
-  `;
-}
-
-
-
 function renderInicio(){
   const el = document.getElementById('v-inicio');
 
@@ -1739,34 +1703,37 @@ function renderInicio(){
     const reelsHtml = `
       <div class="reels-container hide-sb">
         ${REELS.map((r, idx) => {
-          const u = THREADS[r.user] || USERS_DATA[r.user];
+          const u = THREADS[r.user] || USERS_DATA[r.user] || { name: 'Lector', photo: '', af: 95 };
           const b = bookOf(r.book);
           const isLiked = S.liked[r.id];
+          const safeBg = esc(safeUrl(r.videoBg, SAMPLE_PHOTOS[1]));
+          const safeAvatar = esc(safeUrl(u.photo, makeInitialAvatar(u.name || 'Lector')));
+          const safeHandle = esc(String(u.name || 'lector').toLowerCase().replace(/\s+/g, '_'));
           return `
           <div class="reel-slide relative flex flex-col justify-end p-5 overflow-hidden text-white"
-               style="background:linear-gradient(180deg, rgba(0,0,0,0.15) 0%, rgba(10,12,18,0.92) 80%), url('${r.videoBg}') center/cover no-repeat;">
+               style="background:linear-gradient(180deg, rgba(0,0,0,0.15) 0%, rgba(10,12,18,0.92) 80%), url('${safeBg}') center/cover no-repeat;">
 
             <div class="absolute top-3 inset-x-4 flex justify-between items-center z-20">
               <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-black/40 backdrop-blur-md">Reel ${idx + 1} de ${REELS.length} · Desliza ↑</span>
-              <button onclick="showBookDetail(${b.id})" class="text-xs font-semibold text-amber-300 underline">★ ${b.r} Comprar libro</button>
+              <button onclick="showBookDetail(${Number(b.id)})" class="text-xs font-semibold text-amber-300 underline">★ ${esc(b.r)} Comprar libro</button>
             </div>
 
             <div class="absolute right-4 bottom-16 flex flex-col items-center gap-3.5 z-20">
-              <button onclick="likeReel('${r.id}')" class="flex flex-col items-center">
+              <button onclick="likeReel('${esc(r.id)}')" class="flex flex-col items-center">
                 <div class="w-12 h-12 rounded-full bg-black/50 backdrop-blur-md flex items-center justify-center transition-transform active:scale-90" style="color:${isLiked?'var(--rose)':'#fff'}">
                   ${ic('heart','w-6 h-6',!!isLiked)}
                 </div>
                 <span class="text-[11px] font-bold mt-1 shadow-sm">${S.likes[r.id] || r.likes}</span>
               </button>
 
-              <button onclick="openWhisper('${r.user}', ${b.id}, null)" class="flex flex-col items-center">
+              <button data-user="${esc(r.user)}" data-book="${Number(b.id)}" data-quote="${esc(r.quote || '')}" onclick="openWhisperEl(this)" class="flex flex-col items-center">
                 <div class="w-12 h-12 rounded-full flex items-center justify-center text-white shadow-lg active:scale-90" style="background:linear-gradient(135deg,var(--maroon),#D85A38)">
                   ${ic('spark','w-5 h-5')}
                 </div>
                 <span class="text-[10px] font-bold mt-1 shadow-sm">Susurrar</span>
               </button>
 
-              <button onclick="openChat('${r.user}')" class="flex flex-col items-center">
+              <button onclick="openChat('${esc(r.user)}')" class="flex flex-col items-center">
                 <div class="w-12 h-12 rounded-full bg-black/50 backdrop-blur-md flex items-center justify-center text-white active:scale-90">
                   ${ic('msg','w-5 h-5')}
                 </div>
@@ -1776,24 +1743,24 @@ function renderInicio(){
 
             <div class="relative z-10 pr-16 space-y-2 pb-2">
               <div class="flex items-center gap-2">
-                <img src="${u.photo}" class="w-10 h-10 rounded-full object-cover border-2 border-amber-400 shadow-md" />
+                <img src="${safeAvatar}" alt="${esc(u.name || 'Lector')}" class="w-10 h-10 rounded-full object-cover border-2 border-amber-400 shadow-md" />
                 <div>
-                  <span class="text-sm font-bold block leading-tight">@${u.name.toLowerCase().replace(' ','_')}</span>
-                  <span class="text-[10px] px-2 py-0.2 rounded-full bg-white/20 backdrop-blur-sm">${u.af || 95}% complicidad</span>
+                  <span class="text-sm font-bold block leading-tight">@${safeHandle}</span>
+                  <span class="text-[10px] px-2 py-0.2 rounded-full bg-white/20 backdrop-blur-sm">${Number(u.af) || 95}% complicidad</span>
                 </div>
               </div>
               <p class="serif text-base sm:text-lg leading-snug font-medium text-stone-100">"${esc(r.quote)}"</p>
               
               ${r.triggerQuestion ? `
                 <div class="p-2.5 rounded-xl bg-white/15 backdrop-blur-md border border-white/25 text-xs text-amber-200 flex items-center justify-between cursor-pointer active:scale-95 transition"
-                     onclick="openWhisper('${r.user}', ${b.id}, null)">
+                     data-user="${esc(r.user)}" data-book="${Number(b.id)}" data-quote="${esc(r.triggerQuestion)}" onclick="openWhisperEl(this)">
                   <span class="font-bold">❓ ${esc(r.triggerQuestion)}</span>
                   <span class="underline text-[10px] font-bold shrink-0 ml-2">Romper el hielo →</span>
                 </div>
               ` : ''}
 
               <div class="flex items-center gap-2 text-xs text-stone-300 pt-0.5">
-                <span class="font-semibold text-amber-300 cursor-pointer" onclick="showBookDetail(${b.id})">📖 ${esc(b.t)}</span>
+                <span class="font-semibold text-amber-300 cursor-pointer" onclick="showBookDetail(${Number(b.id)})">📖 ${esc(b.t)}</span>
                 <span>· ${esc(b.a)}</span>
               </div>
             </div>
@@ -1806,18 +1773,18 @@ function renderInicio(){
     const stories = `
       <div class="px-4 py-3 flex gap-3.5 overflow-x-auto hide-sb border-b" style="border-color:var(--line)">
         <button class="flex flex-col items-center gap-1 shrink-0" onclick="go('perfil')">
-          <div class="w-13 h-13 rounded-full p-[2px] relative" style="background:linear-gradient(135deg,var(--maroon),var(--gold))">
-            <img src="${esc(safeUrl(S.user.photo, makeInitialAvatar(S.user.name || 'Tú')))}" alt="${esc(S.user.name || 'Kur-ko')}" class="w-12 h-12 rounded-full object-cover" />
+          <div class="w-[52px] h-[52px] rounded-full p-[2px] relative" style="background:linear-gradient(135deg,var(--maroon),var(--gold))">
+            <img src="${esc(safeUrl(S.user.photo, makeInitialAvatar(S.user.name || 'Tú')))}" alt="${esc(S.user.name || 'Perfil')}" class="w-12 h-12 rounded-full object-cover" />
             <span class="absolute bottom-0 right-0 w-3 h-3 bg-emerald-500 border-2 border-stone-900 rounded-full"></span>
           </div>
           <span class="text-[11px] font-medium">Tú</span>
         </button>
         ${Object.entries(THREADS).filter(([id]) => id !== 'kurko').map(([id, t]) => `
-          <button class="flex flex-col items-center gap-1 shrink-0" onclick="openWhisper('${id}', 1, 142)">
-            <div class="w-13 h-13 rounded-full p-[2px]" style="background:linear-gradient(135deg,#A11B35,#D4A03D)">
+          <button class="flex flex-col items-center gap-1 shrink-0" data-user="${esc(id)}" data-book="1" data-quote="${esc(t.hook || '')}" onclick="openWhisperEl(this)">
+            <div class="w-[52px] h-[52px] rounded-full p-[2px]" style="background:linear-gradient(135deg,#A11B35,#D4A03D)">
               <img src="${esc(safeUrl(t.photo, makeInitialAvatar(t.name || 'Lector')))}" alt="${esc(t.name || 'Lector')}" class="w-12 h-12 rounded-full object-cover" />
             </div>
-            <span class="text-[11px]" style="color:var(--muted)">${t.af}% afín</span>
+            <span class="text-[11px]" style="color:var(--muted)">${Number(t.af) || 90}% afín</span>
           </button>
         `).join('')}
       </div>`;
@@ -1879,21 +1846,23 @@ function renderInicio(){
                     <span class="text-xs font-bold">${esc(t.name)}</span>
                     <span class="text-[10px] px-1.5 py-0.2 rounded font-bold" style="background:var(--maroon-soft);color:var(--maroon)">${t.af || 95}% complicidad</span>
                   </div>
-                  <p class="text-[10px]" style="color:var(--muted)">📖 Subrayado personal · ${item.place} · ${item.time}</p>
+                  <p class="text-[10px]" style="color:var(--muted)">📖 Subrayado personal · ${esc(item.place)} · ${esc(item.time)}</p>
                 </div>
               </div>
-              <button type="button" 
-  onclick="event.stopPropagation(); openBuyBook('${(b && b.t ? b.t : (item.book_title || item.title || 'Cien años de soledad')).replace(/'/g, "\\'")}', '${(b && b.a ? b.a : '').replace(/'/g, "\\'")}')" 
-  class="btn text-xs font-bold flex items-center gap-1 cursor-pointer hover:opacity-90">
-  <span>★ ${item.rating || (b && b.r) || '9.6'} · Comprar</span>
-  <span class="text-[10px]">↗</span>
-</button>
+              <button type="button"
+                data-title="${esc((b && b.t) ? b.t : (item.book_title || item.title || 'Cien años de soledad'))}"
+                data-author="${esc((b && b.a) ? b.a : '')}"
+                onclick="event.stopPropagation(); openBuyBookEl(this)"
+                class="btn text-xs font-bold flex items-center gap-1 cursor-pointer hover:opacity-90">
+                <span>★ ${esc(item.rating || (b && b.r) || '9.6')} · Comprar</span>
+                <span class="text-[10px]">↗</span>
+              </button>
             </div>
 
             <div class="note-moleskine-card p-4 space-y-2.5">
               <div class="flex justify-between items-center text-[10px] font-bold uppercase tracking-wider text-amber-800 dark:text-amber-400">
                 <span>📖 ${esc(b.t)} · ${esc(b.a)}</span>
-                ${item.page ? `<span class="px-2 py-0.5 rounded bg-stone-200 dark:bg-stone-700">Pág. ${item.page}</span>` : ''}
+                ${item.page ? `<span class="px-2 py-0.5 rounded bg-stone-200 dark:bg-stone-700">Pág. ${esc(item.page)}</span>` : ''}
               </div>
 
               <p class="quote text-base sm:text-lg leading-relaxed text-stone-900 dark:text-stone-100 pl-2 border-l-2 border-amber-600">
@@ -1910,40 +1879,43 @@ function renderInicio(){
 
             <div class="flex items-center justify-between pt-1">
               <div class="flex items-center gap-3">
-                <button class="flex items-center gap-1 text-xs font-bold" onclick="likePost('${item.postId}')" style="color:${isLiked?'var(--rose)':'var(--muted)'}">
+                <button class="flex items-center gap-1 text-xs font-bold" onclick="likePost('${esc(item.postId)}')" style="color:${isLiked?'var(--rose)':'var(--muted)'}">
                   ${ic('heart','w-4 h-4',!!isLiked)} <span>${likesCount}</span>
                 </button>
-<button class="flex items-center gap-1.5 text-xs text-stone-500 hover:text-rose-900 transition font-medium" 
-  onclick="togglePublicThread('${item.postId || item.id}')">
-  ${ic('msg','w-3.5 h-3.5')}
-  <span>Anotar al margen</span>
-  <span class="text-[10px] bg-stone-200 dark:bg-stone-800 px-1.5 py-0.5 rounded-full font-bold ml-0.5" id="count-comments-${item.postId || item.id}">
-  ${(window.PUBLIC_COMMENTS && window.PUBLIC_COMMENTS[item.postId || item.id]) ? window.PUBLIC_COMMENTS[item.postId || item.id].length : 0}
-</span>
-</button>
+                <button class="flex items-center gap-1.5 text-xs text-stone-500 hover:text-rose-900 transition font-medium"
+                  onclick="togglePublicThread('${esc(item.postId || item.id)}')">
+                  ${ic('msg','w-3.5 h-3.5')}
+                  <span>Anotar al margen</span>
+                  <span class="text-[10px] bg-stone-200 dark:bg-stone-800 px-1.5 py-0.5 rounded-full font-bold ml-0.5" id="count-comments-${esc(item.postId || item.id)}">
+                    ${(window.PUBLIC_COMMENTS && window.PUBLIC_COMMENTS[item.postId || item.id]) ? window.PUBLIC_COMMENTS[item.postId || item.id].length : 0}
+                  </span>
+                </button>
               </div>
-              <button class="btn text-xs" onclick="openWhisper('${item.id==='kurko'?'laura':item.id}', ${b.id}, ${item.page||0})">
+              <button class="btn text-xs"
+                data-user="${esc(item.id==='kurko'?'laura':item.id)}"
+                data-book="${Number(b.id)}"
+                data-quote="${esc(item.q || '')}"
+                onclick="openWhisperEl(this)">
                 ${ic('spark','w-3.5 h-3.5')} Susurrar a la cita
               </button>
             </div>
+            <!-- Hilo público de debate (Anotaciones al margen) -->
+            <div id="thread-box-${esc(item.postId || item.id)}" class="hidden mt-3 pt-3 border-t border-stone-200 dark:border-stone-800 space-y-2.5">
+              <div id="thread-comments-${esc(item.postId || item.id)}" class="space-y-2 text-xs"></div>
+
+              <div class="flex items-center gap-2 pt-1">
+                <input type="text" id="thread-input-${esc(item.postId || item.id)}"
+                  placeholder="Suma tu anotación al margen sobre este pasaje..."
+                  class="flex-1 px-3 py-1.5 text-xs rounded-xl border border-stone-300 dark:border-stone-700 bg-stone-50 dark:bg-stone-900 text-stone-900 dark:text-stone-100 outline-none focus:border-rose-800"
+                  onkeydown="if(event.key==='Enter') postPublicComment('${esc(item.postId || item.id)}')">
+
+                <button onclick="postPublicComment('${esc(item.postId || item.id)}')"
+                  class="px-3.5 py-1.5 bg-rose-900 hover:bg-rose-800 text-white text-xs font-bold rounded-xl transition shrink-0 shadow-sm">
+                  Publicar
+                </button>
+              </div>
             </div>
-    <!-- Hilo público de debate (Anotaciones al margen) -->
-    <div id="thread-box-${item.postId || item.id}" class="hidden mt-3 pt-3 border-t border-stone-200 dark:border-stone-800 space-y-2.5">
-      <div id="thread-comments-${item.postId || item.id}" class="space-y-2 text-xs"></div>
-      
-      <div class="flex items-center gap-2 pt-1">
-        <input type="text" id="thread-input-${item.postId || item.id}"
-          placeholder="Suma tu anotación al margen sobre este pasaje..." 
-          class="flex-1 px-3 py-1.5 text-xs rounded-xl border border-stone-300 dark:border-stone-700 bg-stone-50 dark:bg-stone-900 text-stone-900 dark:text-stone-100 outline-none focus:border-rose-800"
-          onkeydown="if(event.key==='Enter') postPublicComment('${item.postId || item.id}')">
-        
-        <button onclick="postPublicComment('${item.postId || item.id}')"
-          class="px-3.5 py-1.5 bg-rose-900 hover:bg-rose-800 text-white text-xs font-bold rounded-xl transition shrink-0 shadow-sm">
-          Publicar
-        </button>
-      </div>
-    </div>
-  </article>`;
+          </article>`;
       } else if(item.type === 'photo'){
         const b = bookOf(item.book);
         const t = THREADS[item.id] || USERS_DATA[item.id] || { name: item.author || 'Lector', photo: S.user.photo, af: 94 };
@@ -1954,16 +1926,16 @@ function renderInicio(){
           <article class="p-4 border-b space-y-2.5" style="border-color:var(--line)">
             <div class="flex items-center justify-between">
               <div class="flex items-center gap-2.5">
-                <img src="${t.photo}" class="w-9 h-9 rounded-full object-cover border-2 shadow-sm" />
+                <img src="${esc(safeUrl(t.photo, makeInitialAvatar(t.name || item.author || 'Lector')))}" alt="${esc(t.name || 'Lector')}" class="w-9 h-9 rounded-full object-cover border-2 shadow-sm" />
                 <div>
                   <div class="flex items-center gap-1.5">
                     <span class="text-xs font-bold">${esc(t.name)}</span>
-                    <span class="text-[10px] px-1.5 py-0.2 rounded font-bold" style="background:var(--maroon-soft);color:var(--maroon)">${t.af || 94}% complicidad</span>
+                    <span class="text-[10px] px-1.5 py-0.2 rounded font-bold" style="background:var(--maroon-soft);color:var(--maroon)">${Number(t.af) || 94}% complicidad</span>
                   </div>
                   <p class="text-[10px]" style="color:var(--muted)">📸 Momento lector · ${esc(item.place)} · ${esc(item.time)}</p>
                 </div>
               </div>
-              <button class="chip text-[10px]" onclick="showBookDetail(${b.id})">📖 Ver obra</button>
+              <button class="chip text-[10px]" onclick="showBookDetail(${Number(b.id)})">📖 Ver obra</button>
             </div>
 
             <div class="rounded-2xl overflow-hidden border shadow-sm" style="border-color:var(--line)">
@@ -1976,14 +1948,18 @@ function renderInicio(){
 
             <div class="flex items-center justify-between pt-1">
               <div class="flex items-center gap-3">
-                <button class="flex items-center gap-1 text-xs font-bold" onclick="likePost('${item.postId}')" style="color:${isLiked?'var(--rose)':'var(--muted)'}">
+                <button class="flex items-center gap-1 text-xs font-bold" onclick="likePost('${esc(item.postId)}')" style="color:${isLiked?'var(--rose)':'var(--muted)'}">
                   ${ic('heart','w-4 h-4',!!isLiked)} <span>${likesCount}</span>
                 </button>
-                <button class="flex items-center gap-1 text-xs font-bold" style="color:var(--muted)" onclick="openChat('${item.id==='kurko'?'sofia':item.id}')">
+                <button class="flex items-center gap-1 text-xs font-bold" style="color:var(--muted)" onclick="openChat('${esc(item.id==='kurko'?'sofia':item.id)}')">
                   ${ic('msg','w-4 h-4')} Comentar
                 </button>
               </div>
-              <button class="btn text-xs" onclick="openWhisper('${item.id==='kurko'?'sofia':item.id}', ${b.id}, null)">
+              <button class="btn text-xs"
+                data-user="${esc(item.id==='kurko'?'sofia':item.id)}"
+                data-book="${Number(b.id)}"
+                data-quote="${esc(item.caption || '')}"
+                onclick="openWhisperEl(this)">
                 ${ic('spark','w-3.5 h-3.5')} Susurrar
               </button>
             </div>
@@ -2023,8 +1999,8 @@ function renderInicio(){
                     <span class="text-[9px] font-black uppercase text-amber-800 dark:text-amber-400 block">Obra recomendada en el artículo</span>
                     <span class="text-xs font-bold">📖 ${esc(b.t)} · ${esc(b.a)}</span>
                   </div>
-                  <button type="button" onclick="openBuyBook('${(b.t||'').replace(/'/g,"\\'")}', '${(b.a||'').replace(/'/g,"\\'")}')" class="btn text-[11px] px-3 py-1.5 shrink-0">
-                    ★ ${b.r} · Comprar ↗
+                  <button type="button" data-title="${esc(b.t || '')}" data-author="${esc(b.a || '')}" onclick="openBuyBookEl(this)" class="btn text-[11px] px-3 py-1.5 shrink-0">
+                    ★ ${esc(b.r)} · Comprar ↗
                   </button>
                 </div>
               </div>
@@ -2336,25 +2312,65 @@ function likeReel(id){
   renderInicio();
 }
 
-function renderBiblioteca(){
+function renderBibliotecaList() {
+  const listEl = document.getElementById('bib-list');
+  if (!listEl) return;
+
   let list = BOOKS.filter(b => {
     const matchFilter = S.filter === 'all' || (S.filter === 'top' ? Number(b.r) >= 9.5 : (b.g || '').toLowerCase().includes(S.filter));
-    const matchQuery = !S.q || (b.t + ' ' + b.a).toLowerCase().includes(S.q.toLowerCase());
+    const q = (S.q || '').toLowerCase();
+    const matchQuery = !q || (String(b.t || '') + ' ' + String(b.a || '') + ' ' + String(b.g || '')).toLowerCase().includes(q);
     return matchFilter && matchQuery;
   });
-  if(S.filter === 'top') list.sort((a,b) => b.r - a.r);
+  if (S.filter === 'top') list.sort((a, b) => Number(b.r) - Number(a.r));
 
+  if (list.length === 0) {
+    listEl.innerHTML = `<div class="card p-6 text-center text-xs" style="color:var(--muted)">No se encontraron obras para esa búsqueda.</div>`;
+    return;
+  }
+
+  listEl.innerHTML = list.map(b => {
+    const myVote = S.myRatings[b.id];
+    const c1 = safeColor(b.c1, '#6B1124');
+    const c2 = safeColor(b.c2, '#1B1816');
+    return `
+      <div class="card p-3 flex gap-3 cursor-pointer hover:border-rose-900 transition" onclick="showBookDetail(${Number(b.id)})">
+        <div class="w-16 h-24 rounded-lg flex flex-col justify-end p-2 text-white serif font-bold text-[10px] leading-tight shrink-0 shadow-sm"
+          style="background:linear-gradient(145deg,${c1},${c2})">
+          ${esc(b.t)}
+        </div>
+        <div class="flex-1 min-w-0 flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-1">
+              <h3 class="font-bold text-sm truncate">${esc(b.t)}</h3>
+              <span class="text-xs font-extrabold serif shrink-0" style="color:var(--gold)">★ ${esc(b.r)}</span>
+            </div>
+            <p class="text-xs" style="color:var(--muted)">${esc(b.a)} · <span class="italic">${esc(b.g)}</span></p>
+            <p class="text-[11px] line-clamp-2 mt-1 text-stone-600 dark:text-stone-400 leading-snug">${esc(b.synopsis || '')}</p>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t mt-2" style="border-color:var(--line)">
+            <button type="button" data-title="${esc(b.t || '')}" data-author="${esc(b.a || '')}" onclick="event.stopPropagation(); openBuyBookEl(this)" class="text-[10px] font-bold text-amber-700 hover:underline cursor-pointer flex items-center gap-1">🛒 Comprar: ${esc(b.price)} ↗</button>
+            <button type="button" onclick="event.stopPropagation(); showBookDetail(${Number(b.id)})" class="text-[10px] font-bold cursor-pointer hover:underline" style="color:${myVote ? 'var(--maroon)' : 'var(--muted)'}">
+              ${myVote ? 'Tu nota: ★ ' + esc(myVote) : 'Ver sinopsis y votar →'}
+            </button>
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function renderBiblioteca(){
   const filters = [
-  ['all','Todos (30)'],
-  ['top','Top ★ 9.5+'],
-  ['clásico','Clásicos'],
-  ['juvenil','Juvenil & Fantasía'],
-  ['ensayo','Ensayo & Psicología'],
-  ['finanzas','Finanzas'],
-  ['deporte','Deporte'],
-  ['infantil','Infantil'],
-  ['ficción','Ficción & Distopía']
-];
+    ['all', `Todos (${BOOKS.length})`],
+    ['top', 'Top ★ 9.5+'],
+    ['clásico', 'Clásicos'],
+    ['juvenil', 'Juvenil & Fantasía'],
+    ['ensayo', 'Ensayo & Psicología'],
+    ['finanzas', 'Finanzas'],
+    ['deporte', 'Deporte'],
+    ['infantil', 'Infantil'],
+    ['ficción', 'Ficción & Distopía']
+  ];
 
   document.getElementById('v-biblioteca').innerHTML = `
     <div class="p-4 space-y-3 sticky top-0 z-10" style="background:var(--surface)">
@@ -2368,7 +2384,7 @@ function renderBiblioteca(){
       </div>
       <div class="relative">
         <span class="absolute left-3 top-1/2 -translate-y-1/2" style="color:var(--muted)">${ic('search','w-4 h-4')}</span>
-        <input id="fa-q" value="${esc(S.q)}" oninput="S.q=this.value;renderBiblioteca();document.getElementById('fa-q').focus()" placeholder="Buscar por título, autor o género..."
+        <input id="fa-q" value="${esc(S.q)}" oninput="S.q=this.value;renderBibliotecaList()" placeholder="Buscar por título, autor o género..."
           class="w-full rounded-xl pl-9 pr-3 py-2 text-xs outline-none" style="background:var(--card);border:1px solid var(--line);color:var(--ink)">
       </div>
       <div class="flex gap-1.5 overflow-x-auto hide-sb pb-1">
@@ -2376,35 +2392,9 @@ function renderBiblioteca(){
       </div>
     </div>
 
-    <div class="px-4 pb-6 space-y-3">
-      ${list.map(b => {
-        const myVote = S.myRatings[b.id];
-        return `
-        <div class="card p-3 flex gap-3 cursor-pointer hover:border-rose-900 transition" onclick="showBookDetail(${b.id})">
-          <div class="w-16 h-24 rounded-lg flex flex-col justify-end p-2 text-white serif font-bold text-[10px] leading-tight shrink-0 shadow-sm"
-            style="background:linear-gradient(145deg,${b.c1},${b.c2})">
-            ${esc(b.t)}
-          </div>
-          <div class="flex-1 min-w-0 flex flex-col justify-between">
-            <div>
-              <div class="flex items-start justify-between gap-1">
-                <h3 class="font-bold text-sm truncate">${esc(b.t)}</h3>
-                <span class="text-xs font-extrabold serif shrink-0" style="color:var(--gold)">★ ${b.r}</span>
-              </div>
-              <p class="text-xs" style="color:var(--muted)">${esc(b.a)} · <span class="italic">${b.g}</span></p>
-              <p class="text-[11px] line-clamp-2 mt-1 text-stone-600 dark:text-stone-400 leading-snug">${b.synopsis}</p>
-            </div>
-            <div class="flex items-center justify-between pt-2 border-t mt-2" style="border-color:var(--line)">
-              <button type="button" onclick="event.stopPropagation(); openBuyBook('${(b.t || '').replace(/'/g, "\\'")}', '${(b.a || '').replace(/'/g, "\\'")}')" class="text-[10px] font-bold text-amber-700 hover:underline cursor-pointer flex items-center gap-1">🛒 Comprar: ${b.price} ↗</button>
-<button type="button" onclick="event.stopPropagation(); showBookDetail('${b.id}')" class="text-[10px] font-bold cursor-pointer hover:underline" style="color:${myVote ? 'var(--maroon)' : 'var(--muted)'}">
-  ${myVote ? 'Tu nota: ★ ' + myVote : 'Ver sinopsis y votar →'}
-</button>
-              </span>
-            </div>
-          </div>
-        </div>`;
-      }).join('')}
-    </div>`;
+    <div id="bib-list" class="px-4 pb-6 space-y-3"></div>`;
+
+  renderBibliotecaList();
 }
 
 // ==========================================
@@ -2451,10 +2441,14 @@ function showBookDetail(id){
     setTxt('mb-genre', b.g || b.genre || 'Literatura');
     setTxt('mb-title', b.t || b.title || 'Sin título');
     setTxt('mb-author', b.a || b.author || 'Autor');
-    setTxt('mb-rating', b.r || b.rating || '9.0');
+    setTxt('mb-rating', `★ ${b.r || b.rating || '9.0'}`);
     setTxt('mb-votes', `${Number(b.votes || 1240).toLocaleString()} lecturas evaluadas`);
     setTxt('mb-synopsis', b.synopsis || b.syn || 'Sin sinopsis disponible para esta obra.');
     setTxt('mb-price', b.price || '12,95 €');
+    const priceEl = document.getElementById('mb-price');
+    if (priceEl) {
+      priceEl.onclick = () => openBuyBook(b.t || b.title || '', b.a || b.author || '');
+    }
 
     // 3. Voto previo del usuario
     const myVote = (typeof S !== 'undefined' && S.myRatings) 
@@ -2560,7 +2554,6 @@ function closeBookModal(){
   }
 }
 window.closeBookModal = closeBookModal;
-window.showBookDetail = showBookDetail;
 
 function confirmarVeredicto() {
   const notaEl = document.getElementById('mb-my-rating');
@@ -2624,12 +2617,6 @@ async function postPublicComment(postId) {
   const countBadge = document.getElementById(`count-comments-${targetId}`);
   if (countBadge) countBadge.textContent = window.PUBLIC_COMMENTS[targetId].length;
   if (typeof toast === 'function') toast('Anotación compartida en el muro 🖋️');
-}
-window.rateBook = rateBook;
-window.showBookDetail = showBookDetail;
-
-function buyBookAction(partner){
-  toast(`Redirigiendo a ${partner} (enlace patrocinado) 📖`);
 }
 
 
@@ -2923,17 +2910,17 @@ function cargarPinesLiterariosEnMapa(filter = 'all') {
       const marker = L.marker([p.lat, p.lng], { icon: customIcon }).addTo(mapMarkersGroup);
 
       if (p.type === 'readers') {
-      marker.bindPopup(`
+        marker.bindPopup(`
           <div style="font-family:sans-serif; min-width:185px; padding:2px;">
-            <b style="font-size:13px; color:#1c1917;">${p.name}</b> · <span style="color:#be123c; font-weight:bold;">${p.affinity}</span><br>
-            <span style="font-size:11px; color:#57534e;">📖 ${p.book}</span><br>
-            <span style="font-size:10px; color:#78716c; display:block; margin-bottom:8px;">📍 ${p.state} · 🛡️ Radio ~200m</span>
+            <b style="font-size:13px; color:#1c1917;">${esc(p.name)}</b> · <span style="color:#be123c; font-weight:bold;">${esc(p.affinity)}</span><br>
+            <span style="font-size:11px; color:#57534e;">📖 ${esc(p.book)}</span><br>
+            <span style="font-size:10px; color:#78716c; display:block; margin-bottom:8px;">📍 ${esc(p.state)} · 🛡️ Radio ~200m</span>
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:5px;">
-              <button onclick="openWhisper('${p.id}', 1, '${p.book}')" 
+              <button data-user="${esc(p.id)}" data-book="1" data-quote="${esc(p.book)}" onclick="openWhisperEl(this)"
                 style="background:#781024; color:white; font-size:10px; font-weight:bold; padding:6px 6px; border-radius:8px; border:none; cursor:pointer;">
                 💌 Susurrar
               </button>
-              <button onclick="comoLlegar(${p.lat}, ${p.lng}, '${p.name}')" 
+              <button data-lat="${Number(p.lat)}" data-lng="${Number(p.lng)}" data-name="${esc(p.name)}" onclick="comoLlegarEl(this)"
                 style="background:#2563eb; color:white; font-size:10px; font-weight:bold; padding:6px 6px; border-radius:8px; border:none; cursor:pointer;">
                 🚶 Ir a pie
               </button>
@@ -2943,9 +2930,9 @@ function cargarPinesLiterariosEnMapa(filter = 'all') {
       } else {
         marker.bindPopup(`
           <div style="font-family:sans-serif; min-width:170px; padding:2px;">
-            <b style="font-size:13px; color:#1c1917;">${p.name}</b><br>
-            <span style="font-size:11px; color:#78716c; display:block; margin-bottom:8px;">📍 ${p.venue}</span>
-            <button onclick="comoLlegar(${p.lat}, ${p.lng}, '${p.name}')" 
+            <b style="font-size:13px; color:#1c1917;">${esc(p.name)}</b><br>
+            <span style="font-size:11px; color:#78716c; display:block; margin-bottom:8px;">📍 ${esc(p.venue)}</span>
+            <button data-lat="${Number(p.lat)}" data-lng="${Number(p.lng)}" data-name="${esc(p.name)}" onclick="comoLlegarEl(this)"
               style="width:100%; background:#d97706; color:white; font-size:11px; font-weight:bold; padding:6px 10px; border-radius:8px; border:none; cursor:pointer;">
               🚶 Cómo llegar al evento
             </button>
@@ -2955,35 +2942,17 @@ function cargarPinesLiterariosEnMapa(filter = 'all') {
     });
 }
 
-// Función que detecta tu posición y pone tu avatar con pulso radar
-function autoLocateUser() {
-  if (!navigator.geolocation) return;
-
-  navigator.geolocation.getCurrentPosition(
-    (pos) => {
-      const lat = pos.coords.latitude;
-      const lng = pos.coords.longitude;
-      renderUserMarker(lat, lng);
-    },
-    (err) => {
-      // Si el GPS falla o está en escritorio, te situamos en un punto céntrico predeterminado
-      renderUserMarker(40.4168, -3.7038);
-    },
-    { enableHighAccuracy: false, timeout: 8000 }
-  );
-}
-
 function renderUserMarker(lat, lng) {
   if (!leafletMapInstance) return;
 
-  const myPhoto = (typeof USERS_DATA !== 'undefined' && USERS_DATA.kurko && USERS_DATA.kurko.photo)
-    ? USERS_DATA.kurko.photo
-    : 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&q=80';
+  const userName = (S.user && S.user.name) ? S.user.name : 'Tú';
+  const myPhoto = esc(safeUrl(S.user?.photo, makeInitialAvatar(userName)));
+  const currentBook = bookOf(S.user?.reading || 1);
 
   const userMarkerHtml = `
     <div style="position:relative; width:48px; height:48px; cursor:pointer;">
       <div style="position:absolute; inset:-4px; border-radius:50%; background:rgba(37,99,235,0.4); animation:ping 2s cubic-bezier(0,0,0.2,1) infinite;"></div>
-      <img src="${myPhoto}" style="position:relative; width:44px; height:44px; border-radius:50%; border:3px solid #2563eb; box-shadow:0 0 14px rgba(37,99,235,0.8); object-fit:cover; z-index:2;"/>
+      <img src="${myPhoto}" alt="${esc(userName)}" style="position:relative; width:44px; height:44px; border-radius:50%; border:3px solid #2563eb; box-shadow:0 0 14px rgba(37,99,235,0.8); object-fit:cover; z-index:2;"/>
       <span style="position:absolute; bottom:-6px; left:50%; transform:translateX(-50%); background:#2563eb; color:#fff; font-size:9px; font-weight:800; padding:1px 6px; border-radius:9999px; white-space:nowrap; border:1px solid #fff; z-index:3;">
         TÚ
       </span>
@@ -3003,10 +2972,8 @@ function renderUserMarker(lat, lng) {
     userMarkerInstance = L.marker([lat, lng], { icon: userIcon, zIndexOffset: 1000 }).addTo(leafletMapInstance);
   }
 
-  userMarkerInstance.bindPopup("<b style='color:#1c1917;'>¡Tú (Kur-ko)!</b><br><span style='font-size:11px; color:#57534e;'>Leyendo Tokio Blues · Activo</span>");
+  userMarkerInstance.bindPopup(`<b style='color:#1c1917;'>¡Tú (${esc(userName)})!</b><br><span style='font-size:11px; color:#57534e;'>Leyendo ${esc(currentBook?.t || 'tu libro actual')} · Activo</span>`);
 }
-
-
 
 
 // ==============================================================================
@@ -3022,7 +2989,7 @@ function comoLlegar(destLat, destLng, destNombre) {
         const oLng = pos.coords.longitude;
         abrirRutaNavegacion(oLat, oLng, destLat, destLng);
       },
-      (err) => {
+      () => {
         abrirDestinoDirecto(destLat, destLng);
       },
       { timeout: 6000 }
@@ -3042,26 +3009,11 @@ function abrirRutaNavegacion(oLat, oLng, dLat, dLng) {
     url = `https://www.google.com/maps/dir/?api=1&origin=${oLat},${oLng}&destination=${dLat},${dLng}&travelmode=walking`;
   }
 
-  window.open(url, '_blank');
+  window.open(url, '_blank', 'noopener,noreferrer');
 }
 
 function abrirDestinoDirecto(dLat, dLng) {
-  window.open(`https://www.google.com/maps/search/?api=1&query=${dLat},${dLng}`, '_blank');
-}
-function setMapFilter(f){
-  S.mapFilter = f;
-  renderMapa();
-}
-
-function selectWazePin(id){
-  S.mapPin = id;
-  renderMapa();
-}
-
-function recenterWazeMap(){
-  S.mapPin = 'kurko';
-  toast('Mapa centrado en tu posición actual 📍');
-  renderMapa();
+  window.open(`https://www.google.com/maps/search/?api=1&query=${dLat},${dLng}`, '_blank', 'noopener,noreferrer');
 }
 
 function renderQuiz(){
@@ -3394,8 +3346,9 @@ function renderQuiz(){
       </div>`;
   } else if(S.quizScreen === 'ahorcado'){
     const h = S.hangman;
+    const norm = ch => String(ch).toUpperCase().replace(/[ÁÀÄÂ]/g,'A').replace(/[ÉÈËÊ]/g,'E').replace(/[ÍÌÏÎ]/g,'I').replace(/[ÓÒÖÔ]/g,'O').replace(/[ÚÙÜÛ]/g,'U');
     const letters = 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ'.split('');
-    const revealedWord = h.word.split('').map(char => h.guessed.includes(char) ? char : '_').join(' ');
+    const revealedWord = h.word.split('').map(char => h.guessed.includes(norm(char)) ? char : '_').join(' ');
     const won = !revealedWord.includes('_');
     const lost = h.fails >= h.maxFails;
 
@@ -3410,10 +3363,11 @@ function renderQuiz(){
         </div>
         <div class="card p-4 text-center space-y-2">
           <span class="text-[10px] font-bold uppercase tracking-wider block" style="color:var(--muted)">Pista:</span>
-          <p class="text-xs font-semibold text-amber-700">${h.hint}</p>
-          <div class="text-2xl font-mono font-extrabold tracking-widest py-2">${revealedWord}</div>
+          <p class="text-xs font-semibold text-amber-700">${esc(h.hint)}</p>
+          <div class="text-2xl font-mono font-extrabold tracking-widest py-2">${esc(revealedWord)}</div>
           ${won ? `<div class="p-2 rounded bg-emerald-100 text-emerald-800 text-xs font-bold">¡Felicidades! +30 pts</div>`:''}
-          ${lost ? `<div class="p-2 rounded bg-rose-100 text-rose-800 text-xs font-bold">La palabra era ${h.word}</div>`:''}
+          ${lost ? `<div class="p-2 rounded bg-rose-100 text-rose-800 text-xs font-bold">La palabra era ${esc(h.word)}</div>`:''}
+          ${(won || lost) ? `<button type="button" onclick="resetHangman()" class="btn text-xs mt-1">Nueva palabra ↻</button>`:''}
         </div>
         <div class="flex flex-wrap justify-center gap-1.5 pt-1">
           ${letters.map(letter => {
@@ -3469,6 +3423,11 @@ function resetRJDeck(){
 }
 
 function initTinderGesture(){
+  if (initTinderGesture._cleanup) {
+    initTinderGesture._cleanup();
+    initTinderGesture._cleanup = null;
+  }
+
   const card = document.getElementById('active-swipe-card');
   const badgeLike = document.getElementById('badge-like');
   const badgeNope = document.getElementById('badge-nope');
@@ -3478,6 +3437,7 @@ function initTinderGesture(){
 
   const onStart = e => {
     startX = e.type.includes('mouse') ? e.clientX : e.touches[0].clientX;
+    currentX = startX;
     isDragging = true;
     card.style.transition = 'none';
   };
@@ -3525,6 +3485,11 @@ function initTinderGesture(){
   card.addEventListener('touchstart', onStart, { passive: true });
   card.addEventListener('touchmove', onMove, { passive: true });
   card.addEventListener('touchend', onEnd);
+
+  initTinderGesture._cleanup = () => {
+    window.removeEventListener('mousemove', onMove);
+    window.removeEventListener('mouseup', onEnd);
+  };
 }
 
 function triggerSwipeAction(dir){
@@ -3556,8 +3521,10 @@ function nextRJCard(){
 }
 
 function showMatchModal(user){
+  const myPhotoEl = document.getElementById('match-my-photo');
+  if (myPhotoEl) myPhotoEl.src = safeUrl(S.user?.photo, makeInitialAvatar(S.user?.name || 'Tú'));
   document.getElementById('match-name').textContent = user.name;
-  document.getElementById('match-photo').src = user.photo;
+  document.getElementById('match-photo').src = safeUrl(user.photo, makeInitialAvatar(user.name));
   document.getElementById('match-af').textContent = `${user.af}% de Complicidad Literaria`;
   document.getElementById('match-desc').textContent = `Coincidís plenamente en vuestra lectura de ${user.faveBook}. ¡El algoritmo de Romeo y Julieta os considera almas afines!`;
   document.getElementById('modal-match').classList.remove('hidden');
@@ -3648,8 +3615,8 @@ function renderMensajes() {
       const unreadInConv = msgs.filter(m => m.sender_id !== S.user.id && !m.read_at).length;
 
       return `
-        <button type="button" onclick="openRealConversation('${conv.id}')" class="w-full card p-3 flex items-center gap-3 text-left hover:border-rose-900 transition">
-          <img src="${other.photo}" class="w-11 h-11 rounded-full object-cover shrink-0 border" style="border-color:var(--line)" />
+        <button type="button" onclick="openRealConversation('${esc(conv.id)}')" class="w-full card p-3 flex items-center gap-3 text-left hover:border-rose-900 transition">
+          <img src="${esc(safeUrl(other.photo, makeInitialAvatar(other.name)))}" alt="${esc(other.name)}" class="w-11 h-11 rounded-full object-cover shrink-0 border" style="border-color:var(--line)" />
           <div class="flex-1 min-w-0">
             <div class="flex items-center justify-between gap-2">
               <span class="text-xs font-bold truncate">${esc(other.name)}</span>
@@ -3703,8 +3670,8 @@ function renderMensajes() {
         </div>
       </div>
       <div class="flex items-center gap-1.5 shrink-0">
-        <button type="button" class="btn-ghost text-[10px] px-2.5 py-1" onclick="reportUserAction('${other.id}', '${esc(other.name)}')">Denunciar</button>
-        <button type="button" class="btn-ghost text-[10px] px-2.5 py-1 text-rose-700" onclick="blockUserAction('${other.id}', '${esc(other.name)}')">Bloquear</button>
+        <button type="button" class="btn-ghost text-[10px] px-2.5 py-1" data-uid="${esc(other.id)}" data-uname="${esc(other.name)}" onclick="reportUserEl(this)">Denunciar</button>
+        <button type="button" class="btn-ghost text-[10px] px-2.5 py-1 text-rose-700" data-uid="${esc(other.id)}" data-uname="${esc(other.name)}" onclick="blockUserEl(this)">Bloquear</button>
       </div>
     </div>
 
@@ -3794,8 +3761,24 @@ async function reportUserAction(targetUserId, targetName) {
 window.reportUserAction = reportUserAction;
 
 function openChat(id){
-  S.activeChat = id;
+  if (!requireAuth('abrir conversaciones')) return;
+  const rawId = String(id || '').replace(/^uid_/, '');
+  const existingConv = (S.realConversations || []).find(
+    c => c.user_a === rawId || c.user_b === rawId
+  );
+  if (existingConv) {
+    openRealConversation(existingConv.id);
+    return;
+  }
+  const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(rawId);
+  if (isUuid && rawId !== S.user?.id) {
+    openWhisper(id, null, null);
+    toast('Envía un susurro para solicitar abrir chat 💌');
+    return;
+  }
+  S.activeConversationId = null;
   go('mensajes');
+  toast('Los perfiles de muestra no tienen chat real; usa tus conversaciones activas.');
 }
 
 async function sendChatMsg() {
@@ -3849,11 +3832,11 @@ const SAMPLE_PHOTOS = [
 function openUniversalComposer(){
   if (!requireAuth('publicar una nota, cita o vídeo')) return;
   const sel = document.getElementById('composer-book');
-  sel.innerHTML = BOOKS.map(b => `<option value="${b.id}">📖 ${b.t}</option>`).join('');
+  sel.innerHTML = BOOKS.map(b => `<option value="${Number(b.id)}">📖 ${esc(b.t)}</option>`).join('');
   document.getElementById('composer-text').value = '';
   const cAv = document.getElementById('composer-avatar');
   const cName = document.getElementById('composer-author-name');
-  if (cAv) cAv.src = S.user.photo || makeInitialAvatar(S.user.name);
+  if (cAv) cAv.src = safeUrl(S.user.photo, makeInitialAvatar(S.user.name));
   if (cName) cName.textContent = S.user.name || 'Lector';
   removeAttachedMedia();
   document.getElementById('modal-composer').classList.remove('hidden');
@@ -3951,7 +3934,7 @@ async function publishUniversalContent(){
             book_quote: txt,
             media_url: S.composerPhotoSrc,
             user_comment: 'Momento fotográfico compartido',
-            location_name: S.show_city && S.user.city ? S.user.city : 'Comunidad lectora',
+            location_name: S.user.show_city && S.user.city ? S.user.city : 'Comunidad lectora',
             likes_count: 0,
             is_demo: false
         }]);
@@ -4008,7 +3991,9 @@ async function publishUniversalContent(){
         }
     }
 }
-let curWhisper = null;
+let currentWhisperUserKey = 'marcos';
+let currentWhisperUserName = 'Marcos Ruiz';
+
 function openWhisper(targetUser, bookId, quoteText) {
   try {
     const rawTarget = String(targetUser || '').replace(/^uid_/, '');
@@ -4016,7 +4001,18 @@ function openWhisper(targetUser, bookId, quoteText) {
     S.pendingWhisperReceiverId = isUuid ? rawTarget : null;
     S.pendingWhisperBookId = bookId ? Number(bookId) : null;
     currentWhisperUserKey = targetUser || 'laura';
-    currentWhisperUserName = (typeof USERS_DATA !== 'undefined' && USERS_DATA[currentWhisperUserKey]) ? USERS_DATA[currentWhisperUserKey].name : 'Lector afín';
+
+    const realProf = isUuid ? S.realProfiles?.[rawTarget] : null;
+    const threadEntry = THREADS?.[targetUser];
+    const mockUser = USERS_DATA?.[targetUser];
+    const uName =
+      realProf?.display_name ||
+      realProf?.username ||
+      threadEntry?.name ||
+      mockUser?.name ||
+      (targetUser === 'laura' ? 'Laura Martínez' : 'Lector afín');
+    currentWhisperUserName = uName;
+
     // 1. Localizar el contenedor del modal de susurros
     const whisperEl = document.getElementById('modal-whisper') || document.getElementById('whisper-modal');
     if (!whisperEl) {
@@ -4032,22 +4028,21 @@ function openWhisper(targetUser, bookId, quoteText) {
     // 3. Rellenar datos (destinatario, cita/pasaje y texto)
     const targetEl = document.getElementById('whisper-recipient') || document.getElementById('whisper-target');
     if (targetEl) {
-      const uName = (typeof USERS_DATA !== 'undefined' && USERS_DATA[targetUser]) 
-        ? USERS_DATA[targetUser].name 
-        : (targetUser === 'laura' ? 'Laura Martínez' : (targetUser || 'Lector afín'));
       targetEl.textContent = `Susurrar a ${uName}...`;
     }
 
-    // Buscar pasaje si existe contenedor para la cita
-    const passageEl = document.querySelector('#modal-whisper blockquote') || 
-                      document.querySelector('#modal-whisper .italic') || 
+    // Buscar pasaje si existe contenedor para la cita y resetear si no hay cita
+    const passageEl = document.getElementById('whisper-quote-context') ||
+                      document.querySelector('#modal-whisper blockquote') ||
+                      document.querySelector('#modal-whisper .italic') ||
                       document.getElementById('whisper-passage');
-    if (passageEl && quoteText) {
-      passageEl.textContent = `«${quoteText}»`;
+    if (passageEl) {
+      const cleanQuote = typeof quoteText === 'string' ? quoteText.trim() : '';
+      passageEl.textContent = cleanQuote ? `«${cleanQuote}»` : '«Pasaje destacado de la lectura»';
     }
-// 4. Resetear campo de texto
-    const inputEl = document.getElementById('whisper-text') || 
-                    document.getElementById('whisper-input') || 
+    // 4. Resetear campo de texto
+    const inputEl = document.getElementById('whisper-text') ||
+                    document.getElementById('whisper-input') ||
                     document.querySelector('#modal-whisper textarea');
     if (inputEl) {
       inputEl.value = '';
@@ -4079,18 +4074,22 @@ function openWhisper(targetUser, bookId, quoteText) {
 window.openWhisper = openWhisper;
 
 function closeWhisperModal() {
-  const whisperEl = document.getElementById('modal-whisper') || document.getElementById('whisper-modal');
-  if (whisperEl) {
-    whisperEl.classList.add('hidden');
-    whisperEl.style.removeProperty('display');
-    whisperEl.style.setProperty('display', 'none', 'important');
-  }
+  S.pendingWhisperReceiverId = null;
+  S.pendingWhisperBookId = null;
 
-  const cardEl = document.getElementById('whisper-card');
-  if (cardEl) {
-    cardEl.style.removeProperty('display');
-    cardEl.style.setProperty('display', 'none', 'important');
-  }
+  const ids = ['modal-whisper', 'whisper-modal', 'whisper-card'];
+  ids.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.classList.add('hidden');
+      el.style.removeProperty('display');
+      el.style.setProperty('display', 'none', 'important');
+    }
+  });
+
+  document.querySelectorAll('#modal-whisper, .modal-whisper-backdrop').forEach(el => {
+    el.style.setProperty('display', 'none', 'important');
+  });
 }
 window.closeWhisperModal = closeWhisperModal;
 
@@ -4118,12 +4117,34 @@ function submitRackWord(){
   toast(`¡Palabra "${activeRackWord}" aceptada! +${activeRackWord.length * 10} pts`);
   resetRack();
 }
+const HANGMAN_WORDS = [
+  { word: 'FICCIÓN', hint: 'Género predilecto de Jorge Luis Borges' },
+  { word: 'RAYUELA', hint: 'Novela mítica de Julio Cortázar con lectura no lineal' },
+  { word: 'MACONDO', hint: 'Pueblo imaginario fundado por la familia Buendía' },
+  { word: 'QUIJOTE', hint: 'El ingenioso hidalgo de La Mancha' },
+  { word: 'POESÍA', hint: 'Arte de expresar belleza y emoción mediante el verso' }
+];
+function resetHangman() {
+  const next = HANGMAN_WORDS[Math.floor(Math.random() * HANGMAN_WORDS.length)];
+  S.hangman = { word: next.word, hint: next.hint, guessed: [], fails: 0, maxFails: 6 };
+  renderQuiz();
+}
+window.resetHangman = resetHangman;
+
 function guessHangmanLetter(letter){
   const h = S.hangman;
-  if(h.guessed.includes(letter)) return;
-  h.guessed.push(letter);
-  if(!h.word.includes(letter)) h.fails++;
-  else S.quizScore += 5;
+  const norm = s => String(s).toUpperCase().replace(/[ÁÀÄÂ]/g,'A').replace(/[ÉÈËÊ]/g,'E').replace(/[ÍÌÏÎ]/g,'I').replace(/[ÓÒÖÔ]/g,'O').replace(/[ÚÙÜÛ]/g,'U');
+  const key = norm(letter);
+  if(h.guessed.includes(key)) return;
+  h.guessed.push(key);
+  const normalizedWord = norm(h.word);
+  if(!normalizedWord.includes(key)) {
+    h.fails++;
+  } else {
+    S.quizScore += 5;
+    const allGuessed = normalizedWord.split('').every(ch => h.guessed.includes(ch));
+    if (allGuessed) S.quizScore += 30;
+  }
   renderQuiz();
 }
 function playMicroAudio(text){
@@ -4274,6 +4295,11 @@ function renderPerfil(){
 // =========================================================================
 // 📅 MOTOR DE RACHA REAL POR FECHAS Y PERSISTENCIA (HOOK MODEL)
 // =========================================================================
+function getStreakStorageKey(field) {
+  const uid = (!S.isGuest && S.user && S.user.id) ? S.user.id : 'guest';
+  return `ba_${uid}_${field}`;
+}
+
 function getTodayDateString(d = new Date()) {
   const y = d.getFullYear();
   const m = String(d.getMonth() + 1).padStart(2, '0');
@@ -4283,11 +4309,11 @@ function getTodayDateString(d = new Date()) {
 
 function initHookStreak() {
   const today = getTodayDateString();
-  const lastRead = localStorage.getItem('ba_last_read_date');
-  let rawStreak = parseInt(localStorage.getItem('ba_streak'), 10);
-  let streak = (!isNaN(rawStreak) && rawStreak >= 0) ? rawStreak : 5;
-  let salvavidas = parseInt(localStorage.getItem('ba_salvavidas') || '1', 10);
-  let readingHour = localStorage.getItem('ba_reading_hour') || '21:30';
+  const lastRead = localStorage.getItem(getStreakStorageKey('last_read_date'));
+  let rawStreak = parseInt(localStorage.getItem(getStreakStorageKey('streak')), 10);
+  let streak = (!isNaN(rawStreak) && rawStreak >= 0) ? rawStreak : 0;
+  let salvavidas = parseInt(localStorage.getItem(getStreakStorageKey('salvavidas')) || '1', 10);
+  let readingHour = localStorage.getItem(getStreakStorageKey('reading_hour')) || '21:30';
 
   if (lastRead === today) {
     S.user.readToday = true;
@@ -4301,7 +4327,7 @@ function initHookStreak() {
     } else if (diffDays > 1) {
       if (diffDays === 2 && salvavidas > 0) {
         salvavidas--;
-        localStorage.setItem('ba_salvavidas', salvavidas);
+        localStorage.setItem(getStreakStorageKey('salvavidas'), String(salvavidas));
         toast('🛡️ Racha salvada automáticamente por tu comodín semanal.');
         S.user.readToday = false;
       } else {
@@ -4316,7 +4342,7 @@ function initHookStreak() {
   S.user.streak = streak;
   S.user.salvavidas = salvavidas;
   S.user.readingHour = readingHour;
-  localStorage.setItem('ba_streak', streak);
+  localStorage.setItem(getStreakStorageKey('streak'), String(streak));
 }
 
 async function syncStreakFromDB() {
@@ -4368,10 +4394,10 @@ async function syncStreakFromDB() {
       S.user.readingHour = readingHour;
       S.user.readToday = readToday;
 
-      localStorage.setItem('ba_streak', String(streak));
-      localStorage.setItem('ba_salvavidas', String(salvavidas));
-      localStorage.setItem('ba_reading_hour', readingHour);
-      if (lastRead) localStorage.setItem('ba_last_read_date', lastRead);
+      localStorage.setItem(getStreakStorageKey('streak'), String(streak));
+      localStorage.setItem(getStreakStorageKey('salvavidas'), String(salvavidas));
+      localStorage.setItem(getStreakStorageKey('reading_hour'), readingHour);
+      if (lastRead) localStorage.setItem(getStreakStorageKey('last_read_date'), lastRead);
 
       updateHeader();
       if (S.tab === 'inicio') renderInicio();
@@ -4381,7 +4407,7 @@ async function syncStreakFromDB() {
         user_id: S.user.id,
         streak: S.user.streak || 0,
         salvavidas: S.user.salvavidas ?? 1,
-        last_read_date: localStorage.getItem('ba_last_read_date') || null,
+        last_read_date: localStorage.getItem(getStreakStorageKey('last_read_date')) || null,
         reading_hour: S.user.readingHour || '21:30',
         updated_at: new Date().toISOString()
       }, { onConflict: 'user_id' });
@@ -4408,50 +4434,33 @@ function logReadingSession() {
   }
 
   S.user.readToday = true;
-  S.user.streak++;
+  S.user.streak = (S.user.streak || 0) + 1;
   S.user.page = Math.min(384, (S.user.page || 260) + 12);
 
-  localStorage.setItem('ba_last_read_date', today);
-  localStorage.setItem('ba_streak', S.user.streak);
+  localStorage.setItem(getStreakStorageKey('last_read_date'), today);
+  localStorage.setItem(getStreakStorageKey('streak'), String(S.user.streak));
 
   toast(`¡Racha aumentada a ${S.user.streak} días! 🔥 Con 1 página basta.`);
   if (typeof triggerVariableReward === 'function') triggerVariableReward();
 
   updateHeader();
   if (S.tab === 'inicio') renderInicio();
-
-
-  updateHeader();
-  if (S.tab === 'inicio') renderInicio();
   if (S.tab === 'perfil') renderPerfil();
 
-  // Sincronización silenciosa con Supabase si hay usuario
-  if (window.sbClient && S.user && S.user.id) {
+  // Sincronización silenciosa con Supabase si hay usuario autenticado
+  if (window.sbClient && !S.isGuest && S.user && S.user.id) {
     sbClient.from('user_streaks').upsert({
       user_id: S.user.id,
       streak: S.user.streak,
-      last_read_date: today
+      salvavidas: S.user.salvavidas ?? 1,
+      reading_hour: S.user.readingHour || '21:30',
+      last_read_date: today,
+      updated_at: new Date().toISOString()
     }, { onConflict: 'user_id' }).then(({ error }) => {
-      if (error) console.log('Sync streak local fallback');
+      if (error) console.log('Sync streak local fallback:', error.message);
     });
   }
 }
-
-function configurarHoraLectura() {
-  const actual = S.user.readingHour || '21:30';
-  const nueva = prompt('Indica tu hora ideal de lectura diaria (HH:MM):', actual);
-  if (nueva && /^([01]\d|2[0-3]):([0-5]\d)$/.test(nueva.trim())) {
-    S.user.readingHour = nueva.trim();
-    localStorage.setItem('ba_reading_hour', S.user.readingHour);
-    toast(`Hora de lectura fijada a las ${S.user.readingHour} ⏰`);
-    if (S.tab === 'inicio') renderInicio();
-  } else if (nueva) {
-    toast('Formato de hora no válido (usa HH:MM, ej: 22:00)');
-  }
-}
-
-toggleTheme();
-go('inicio');
 
 
 // ===============================================
@@ -4459,7 +4468,7 @@ go('inicio');
 // ===============================================
 
 function makeInitialAvatar(name) {
-  const letter = (String(name || 'L').trim().charAt(0) || 'L').toUpperCase();
+  const letter = esc((String(name || 'L').trim().charAt(0) || 'L').toUpperCase());
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><rect width="80" height="80" rx="40" fill="#6B1124"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#FCE5A2" font-family="Georgia,serif" font-size="34" font-weight="bold">${letter}</text></svg>`;
   return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
 }
@@ -4714,61 +4723,13 @@ async function checkSession() {
 // =========================================================================
 // 💌 LÓGICA DE SUSURRO DIRECTO A CONVERSACIÓN
 // =========================================================================
-let currentWhisperUserKey = 'marcos';
-let currentWhisperUserName = 'Marcos Ruiz';
-
 function launchWhisper(targetKeyOrName, quoteText) {
-  // Identificar si es Marcos o Laura
+  S.pendingWhisperReceiverId = null;
+  S.pendingWhisperBookId = null;
   const str = String(targetKeyOrName || '').toLowerCase();
-  if (str.includes('laura')) {
-    currentWhisperUserKey = 'laura';
-    currentWhisperUserName = 'Laura Martínez';
-  } else {
-    currentWhisperUserKey = 'marcos';
-    currentWhisperUserName = 'Marcos Ruiz';
-  }
-
-  const modal = document.getElementById('modal-whisper');
-  const card = document.getElementById('whisper-card');
-  const recEl = document.getElementById('whisper-recipient');
-  const qEl = document.getElementById('whisper-quote-context');
-  const txtEl = document.getElementById('whisper-text');
-
-  if (!modal || !card) return;
-
-  if (recEl) recEl.textContent = `Susurrar a ${currentWhisperUserName}`;
-  if (qEl) qEl.textContent = quoteText ? `«${quoteText}»` : '«Pasaje destacado de la lectura»';
-  if (txtEl) {
-    txtEl.value = '';
-  }
-
-  modal.classList.remove('hidden');
-  setTimeout(() => {
-    card.classList.remove('translate-y-full');
-    if (txtEl) txtEl.focus();
-  }, 20);
+  const targetKey = str.includes('laura') ? 'laura' : 'marcos';
+  openWhisper(targetKey, 1, quoteText || 'Pasaje destacado de la lectura');
 }
-
-function closeWhisperModal() {
-  // 1. Apagar todos los elementos relacionados con el susurro
-  const ids = ['modal-whisper', 'whisper-modal', 'whisper-card'];
-  ids.forEach(id => {
-    const el = document.getElementById(id);
-    if (el) {
-      el.classList.add('hidden');
-      el.style.removeProperty('display');
-      el.style.setProperty('display', 'none', 'important');
-    }
-  });
-
-  // 2. Apagar selectores de fondo por clase si existieran
-  document.querySelectorAll('#modal-whisper, .modal-whisper-backdrop').forEach(el => {
-    el.style.setProperty('display', 'none', 'important');
-  });
-
-  console.log("Modal de susurros y desenfoque cerrados completamente.");
-}
-window.closeWhisperModal = closeWhisperModal;
 
 
 
@@ -4884,16 +4845,18 @@ function renderPublicComments(postId) {
   }
 
   container.innerHTML = list.map(c => `
-    <div class="w-6 h-6 rounded-full bg-rose-950 text-rose-200 border border-rose-800 flex items-center justify-center text-[10px] font-bold shrink-0 mt-0.5">
-          ${esc(String(c.author || 'L').charAt(0).toUpperCase())}
+    <div class="flex items-start gap-2">
+      <div class="w-6 h-6 rounded-full bg-rose-950 text-rose-200 border border-rose-800 flex items-center justify-center text-[10px] font-bold shrink-0 mt-0.5">
+        ${esc(String(c.author || 'L').charAt(0).toUpperCase())}
+      </div>
+      <div class="flex-1 min-w-0">
+        <div class="flex items-center justify-between">
+          <span class="font-bold text-[11px] text-stone-900 dark:text-stone-200">${esc(c.author || 'Lector')}</span>
+          <span class="text-[9px] text-stone-400">${esc(c.time || '')}</span>
         </div>
-        <div class="flex-1 min-w-0">
-          <div class="flex items-center justify-between">
-            <span class="font-bold text-[11px] text-stone-900 dark:text-stone-200">${esc(c.author || 'Lector')}</span>
-            <span class="text-[9px] text-stone-400">${esc(c.time || '')}</span>
-          </div>
-          <p class="text-xs text-stone-700 dark:text-stone-300 mt-0.5 leading-relaxed">${esc(c.text || '')}</p>
-        </div>
+        <p class="text-xs text-stone-700 dark:text-stone-300 mt-0.5 leading-relaxed">${esc(c.text || '')}</p>
+      </div>
+    </div>
   `).join('');
 }
 
@@ -4954,9 +4917,6 @@ const EDITORIAL_ARTICLES = [
     likes: 53
   }
 ];
-if (typeof fetchFeedFromDB === 'function' && typeof sbClient !== 'undefined') {
-  fetchFeedFromDB();
-}
 
 // Insertar el primer artículo en el feed inicial por defecto
 if (typeof FEED_ITEMS !== 'undefined' && !FEED_ITEMS.some(i => i.type === 'article')) {
@@ -5040,11 +5000,11 @@ function triggerVariableReward() {
     // 40% Recompensa de Caza / Hallazgo literario
     const randomBook = BOOKS[Math.floor(Math.random() * BOOKS.length)] || BOOKS[0];
     badge = '🔍 RECOMPENSA DE HALLAZGO · JOYA OCULTA';
-    title = `Pasaje desbloqueado: ${randomBook.t}`;
-    desc = `Por mantener tu racha activa hoy, el archivo de Book Affair ha seleccionado esta obra de ${randomBook.a} para tu canon:`;
-    quoteBox = `<div class="p-3 rounded-xl text-xs border" style="background:var(--card-subtle); border-color:var(--line); color:var(--ink)">«${randomBook.synopsis}»</div>`;
+    title = `Pasaje desbloqueado: ${esc(randomBook.t)}`;
+    desc = `Por mantener tu racha activa hoy, el archivo de Book Affair ha seleccionado esta obra de ${esc(randomBook.a)} para tu canon:`;
+    quoteBox = `<div class="p-3 rounded-xl text-xs border" style="background:var(--card-subtle); border-color:var(--line); color:var(--ink)">«${esc(randomBook.synopsis || '')}»</div>`;
     actionBtn = `
-      <button type="button" onclick="closeHookRewardModal(); showBookDetail('${randomBook.id}')"
+      <button type="button" onclick="closeHookRewardModal(); showBookDetail(${Number(randomBook.id)})"
         class="w-full py-2.5 rounded-xl font-bold text-xs border border-amber-600/50 text-amber-800 dark:text-amber-300 hover:bg-amber-500/10 transition cursor-pointer">
         📖 Ver ficha y añadir a mi estantería
       </button>`;
@@ -5304,7 +5264,7 @@ function subscribeRealtimeMessaging() {
 }
 window.subscribeRealtimeMessaging = subscribeRealtimeMessaging;
 </script>
-<div id="modal-book" class="hidden fixed inset-0 z-[9999] flex flex-col justify-end bg-black/60 backdrop-blur-sm" style="display:none;" onclick="if(event.target===this)closeBookModal()">
+<div id="modal-book" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-[9999] flex flex-col justify-end bg-black/60 backdrop-blur-sm" style="display:none;" onclick="if(event.target===this)closeBookModal()">
   <div class="w-full max-w-md max-h-[85vh] overflow-y-auto bg-[var(--surface)] text-[var(--ink)] rounded-t-[28px] sm:rounded-[28px] border border-[var(--line)] shadow-2xl p-5 space-y-4">
     
     <!-- Cabecera modal: Género y Botón cerrar -->
